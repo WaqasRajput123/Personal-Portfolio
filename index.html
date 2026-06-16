@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Waqas Hanif — MERN Stack Developer, Graphic Designer & Freelancer. Building modern, scalable web applications.">
+    <title>Waqas Hanif — MERN Stack Developer</title>
+    <!-- Google Fonts: Space Grotesk + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0A0F1E',
+                            800: '#0D1528',
+                            700: '#111d38',
+                            600: '#162040',
+                        },
+                        cyan: {
+                            400: '#00D4FF',
+                            500: '#00BBDE',
+                            600: '#009AB8',
+                        },
+                        gold: '#FFB830',
+                        slate: '#8892A4',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-navy-900 text-gray-200 font-body overflow-x-hidden">
+
+    <!-- ── NAVIGATION ── -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-5 px-6 md:px-16">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#home" class="font-display font-bold text-xl text-white group">
+                <span class="text-cyan-400">&lt;</span>Waqas<span class="text-cyan-400">/&gt;</span>
+            </a>
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">About</a>
+                <a href="#skills" class="nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">Skills</a>
+                <a href="#projects" class="nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">Projects</a>
+                <a href="#services" class="nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">Services</a>
+                <a href="#contact" class="font-display text-sm font-semibold bg-cyan-400 text-navy-900 px-5 py-2 rounded-full hover:bg-cyan-500 transition-colors duration-300 tracking-wide uppercase">Hire Me</a>
+            </div>
+            <!-- Mobile hamburger -->
+            <button id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden text-gray-200 hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 rounded p-1">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-white/10">
+            <div class="flex flex-col space-y-4 pt-4 px-2">
+                <a href="#about" class="mobile-nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">About</a>
+                <a href="#skills" class="mobile-nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">Skills</a>
+                <a href="#projects" class="mobile-nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">Projects</a>
+                <a href="#services" class="mobile-nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">Services</a>
+                <a href="#contact" class="mobile-nav-link font-display text-sm font-medium text-slate hover:text-cyan-400 transition-colors duration-300 tracking-wide uppercase">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── HERO SECTION ── -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-navy-900">
+        <!-- Animated grid background -->
+        <div class="absolute inset-0 grid-bg opacity-30"></div>
+        <!-- Glow orbs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-gold/10 rounded-full blur-3xl animate-pulse-slow-2"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <!-- Left: Text -->
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 text-xs font-mono px-3 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 bg-cyan-400 rounded-full animate-ping-slow"></span>
+                    Available for Internship & Freelance
+                </div>
+                <h1 class="font-display font-bold text-5xl md:text-7xl text-white leading-tight mb-4">
+                    Hi, I'm<br>
+                    <span class="text-gradient">Waqas Hanif</span>
+                </h1>
+                <div class="h-10 mb-6 flex items-center justify-center md:justify-start">
+                    <span class="font-mono text-xl text-slate">&gt; </span>
+                    <span id="typewriter" class="font-mono text-xl text-cyan-400 ml-1"></span>
+                    <span class="font-mono text-xl text-cyan-400 cursor-blink">_</span>
+                </div>
+                <p class="text-slate text-base md:text-lg leading-relaxed max-w-lg mb-8 mx-auto md:mx-0">
+                    MERN Stack Developer crafting full-stack web applications — from RESTful APIs to reactive UIs. Currently pursuing Software Engineering at the University of Gujrat.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="#projects" class="btn-primary font-display font-semibold text-sm tracking-wide uppercase">
+                        View Projects
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2 inline"></i>
+                    </a>
+                    <a href="#contact" class="btn-outline font-display font-semibold text-sm tracking-wide uppercase">
+                        Get in Touch
+                    </a>
+                </div>
+                <!-- Social row -->
+                <div class="flex gap-4 mt-8 justify-center md:justify-start">
+                    <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    <a href="https://www.linkedin.com/in/waqasrajput786" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="mailto:wp8546582@gmail.com" aria-label="Email" class="social-icon"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <!-- Right: Avatar + floating stats -->
+            <div class="flex-shrink-0 relative">
+                <div class="avatar-ring w-60 h-60 md:w-72 md:h-72 rounded-full mx-auto">
+                    <img
+                        src="waqas.jpg"
+                        alt="Waqas Hanif"
+                        class="w-full h-full rounded-full object-cover"
+                        onerror="this.src='https://placehold.co/288x288/0D1528/00D4FF?text=WH'"
+                    />
+                </div>
+                <!-- Floating stat badges -->
+                <div class="float-badge top-0 -left-8 md:-left-16">
+                    <span class="text-2xl font-display font-bold text-cyan-400">5+</span>
+                    <span class="text-xs text-slate font-body">Projects</span>
+                </div>
+                <div class="float-badge bottom-8 -right-8 md:-right-16">
+                    <span class="text-2xl font-display font-bold text-gold">1+</span>
+                    <span class="text-xs text-slate font-body">Years Exp</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-slate text-xs font-mono">scroll</span>
+            <i data-lucide="chevrons-down" class="w-4 h-4 text-cyan-400"></i>
+        </div>
+    </section>
+
+    <!-- ── ABOUT SECTION ── -->
+    <section id="about" class="py-24 px-6 bg-navy-800">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-header">
+                <span class="eyebrow">Who I Am</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start mt-12">
+                <div>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        I'm a passionate <strong class="text-white">MERN Stack Developer</strong> with a year of hands-on experience building full-stack web applications. From architecting RESTful APIs in Node.js + Express to crafting responsive React UIs, I focus on writing clean, maintainable code.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Beyond development, I hold certifications in <strong class="text-cyan-400">freelancing</strong> and <strong class="text-cyan-400">digital marketing</strong>, giving me a strategic understanding of how software serves real business goals. My graphic design background means I bridge the gap between great code and great UX.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="info-item"><span class="info-label">Degree</span><span class="info-value">Software Engineering</span></div>
+                        <div class="info-item"><span class="info-label">University</span><span class="info-value">Univ. of Gujrat</span></div>
+                        <div class="info-item"><span class="info-label">Focus</span><span class="info-value">MERN Stack</span></div>
+                        <div class="info-item"><span class="info-label">Status</span><span class="info-value text-cyan-400">Open to Internship</span></div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="space-y-0">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div>
+                            <span class="timeline-year">2021</span>
+                            <h4 class="timeline-title">Matriculation</h4>
+                            <p class="timeline-sub">Al Siraj School</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div>
+                            <span class="timeline-year">2023</span>
+                            <h4 class="timeline-title">Intermediate (ICS)</h4>
+                            <p class="timeline-sub">Punjab Group of Colleges</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot bg-cyan-400"></div>
+                        <div>
+                            <span class="timeline-year">2023 – Present</span>
+                            <h4 class="timeline-title">Software Engineering</h4>
+                            <p class="timeline-sub">University of Gujrat</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot bg-gold"></div>
+                        <div>
+                            <span class="timeline-year">2024 – Present</span>
+                            <h4 class="timeline-title">MERN Stack Development</h4>
+                            <p class="timeline-sub">Full-stack apps, REST APIs, JWT auth</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item last">
+                        <div class="timeline-dot bg-gold"></div>
+                        <div>
+                            <span class="timeline-year">2024 – Present</span>
+                            <h4 class="timeline-title">Freelance & Design Work</h4>
+                            <p class="timeline-sub">Graphic design, branding, digital marketing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SKILLS SECTION ── -->
+    <section id="skills" class="py-24 px-6 bg-navy-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-header">
+                <span class="eyebrow">What I Know</span>
+                <h2 class="section-title">Tech Stack & Skills</h2>
+            </div>
+
+            <div class="mt-12 space-y-10">
+                <!-- MERN Stack -->
+                <div>
+                    <h3 class="font-display font-semibold text-white mb-5 flex items-center gap-2">
+                        <span class="w-6 h-px bg-cyan-400"></span> MERN Stack
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="skill-card"><span class="skill-icon">🍃</span><span class="skill-name">MongoDB</span></div>
+                        <div class="skill-card"><span class="skill-icon">⚡</span><span class="skill-name">Express.js</span></div>
+                        <div class="skill-card"><span class="skill-icon">⚛️</span><span class="skill-name">React.js</span></div>
+                        <div class="skill-card"><span class="skill-icon">🟢</span><span class="skill-name">Node.js</span></div>
+                    </div>
+                </div>
+                <!-- Frontend -->
+                <div>
+                    <h3 class="font-display font-semibold text-white mb-5 flex items-center gap-2">
+                        <span class="w-6 h-px bg-cyan-400"></span> Frontend
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="skill-card"><span class="skill-icon">🌐</span><span class="skill-name">HTML5</span></div>
+                        <div class="skill-card"><span class="skill-icon">🎨</span><span class="skill-name">Tailwind CSS</span></div>
+                        <div class="skill-card"><span class="skill-icon">✨</span><span class="skill-name">JavaScript ES6+</span></div>
+                        <div class="skill-card"><span class="skill-icon">🔄</span><span class="skill-name">REST APIs</span></div>
+                    </div>
+                </div>
+                <!-- Backend & Tools -->
+                <div>
+                    <h3 class="font-display font-semibold text-white mb-5 flex items-center gap-2">
+                        <span class="w-6 h-px bg-cyan-400"></span> Backend & Tools
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="skill-card"><span class="skill-icon">🔐</span><span class="skill-name">JWT Auth</span></div>
+                        <div class="skill-card"><span class="skill-icon">🐙</span><span class="skill-name">Git & GitHub</span></div>
+                        <div class="skill-card"><span class="skill-icon">🗄️</span><span class="skill-name">MySQL</span></div>
+                        <div class="skill-card"><span class="skill-icon">📦</span><span class="skill-name">npm / APIs</span></div>
+                    </div>
+                </div>
+                <!-- Design -->
+                <div>
+                    <h3 class="font-display font-semibold text-white mb-5 flex items-center gap-2">
+                        <span class="w-6 h-px bg-gold"></span> Design & Marketing
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="skill-card"><span class="skill-icon">🖼️</span><span class="skill-name">Photoshop</span></div>
+                        <div class="skill-card"><span class="skill-icon">✏️</span><span class="skill-name">Illustrator</span></div>
+                        <div class="skill-card"><span class="skill-icon">🎯</span><span class="skill-name">Figma</span></div>
+                        <div class="skill-card"><span class="skill-icon">📣</span><span class="skill-name">Digital Marketing</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PROJECTS SECTION ── -->
+    <section id="projects" class="py-24 px-6 bg-navy-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-header">
+                <span class="eyebrow">What I've Built</span>
+                <h2 class="section-title">Projects</h2>
+            </div>
+            <p class="text-slate text-center mt-3 max-w-xl mx-auto">Real-world applications demonstrating full-stack MERN development and problem-solving skills.</p>
+
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project 1: Aimor (MERN) -->
+                <div class="project-card featured">
+                    <div class="project-badge">Featured</div>
+                    <div class="project-header bg-gradient-to-br from-cyan-500/20 to-navy-700">
+                        <div class="project-code-preview">
+                            <span class="text-cyan-400 font-mono text-xs">// Aimor — Goal Tracker</span><br>
+                            <span class="text-slate font-mono text-xs">const <span class="text-white">app</span> = express();</span><br>
+                            <span class="text-slate font-mono text-xs">app.use(<span class="text-gold">'jwt-auth'</span>);</span><br>
+                            <span class="text-slate font-mono text-xs">mongoose.connect(<span class="text-green-400">uri</span>);</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Aimor — Goal Tracking App</h3>
+                        <p class="project-desc">Full-stack MERN app with JWT authentication, protected routes, and CORS-configured separate backend/frontend servers. Features user registration, login, and personal goal management with MongoDB persistence.</p>
+                        <div class="project-tags">
+                            <span class="tag">MongoDB</span><span class="tag">Express.js</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">JWT</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
+                                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Auth REST API -->
+                <div class="project-card">
+                    <div class="project-header bg-gradient-to-br from-purple-500/20 to-navy-700">
+                        <div class="project-code-preview">
+                            <span class="text-purple-400 font-mono text-xs">POST /api/auth/login</span><br>
+                            <span class="text-slate font-mono text-xs">→ <span class="text-green-400">200</span> { token, user }</span><br>
+                            <span class="text-purple-400 font-mono text-xs">GET /api/users/profile</span><br>
+                            <span class="text-slate font-mono text-xs">→ <span class="text-gold">401</span> Unauthorized</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Secure Auth REST API</h3>
+                        <p class="project-desc">A production-ready Express.js REST API with JWT-based authentication, httpOnly cookie handling, bcrypt password hashing, protected route middleware, and input validation.</p>
+                        <div class="project-tags">
+                            <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">JWT</span><span class="tag">bcrypt</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
+                                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Amazon UI Clone -->
+                <div class="project-card">
+                    <div class="project-header bg-gradient-to-br from-amber-500/20 to-navy-700 flex items-center justify-center">
+                        <span class="text-5xl">🛒</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Amazon UI Clone</h3>
+                        <p class="project-desc">Pixel-accurate responsive Amazon landing page with a sticky header, hero banners, product grid, and footer — built with HTML5, Tailwind CSS, and JavaScript.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span><span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://waqasrajput123.github.io/Amazon_Clone/" target="_blank" rel="noopener noreferrer" class="project-btn-primary">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
+                                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Task Manager (MERN) -->
+                <div class="project-card">
+                    <div class="project-header bg-gradient-to-br from-green-500/20 to-navy-700">
+                        <div class="project-code-preview">
+                            <span class="text-green-400 font-mono text-xs">const Task = mongoose.model(</span><br>
+                            <span class="text-slate font-mono text-xs">  <span class="text-gold">'Task'</span>, TaskSchema);</span><br>
+                            <span class="text-green-400 font-mono text-xs">router.get(<span class="text-gold">'/tasks'</span>,</span><br>
+                            <span class="text-slate font-mono text-xs">  auth, getTasks);</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Task Manager (MERN)</h3>
+                        <p class="project-desc">Full-stack task management app with CRUD operations, user-specific task ownership via JWT auth, React state management with hooks, and a clean Tailwind UI.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Express</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
+                                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Simple Calculator -->
+                <div class="project-card">
+                    <div class="project-header bg-gradient-to-br from-blue-500/20 to-navy-700 flex items-center justify-center">
+                        <span class="text-5xl">🧮</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Simple Calculator</h3>
+                        <p class="project-desc">Lightweight web calculator supporting addition, subtraction, multiplication, and division. Clean interface with keyboard support and edge-case error handling.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://waqasrajput123.github.io/Simple_Calculator/" target="_blank" rel="noopener noreferrer" class="project-btn-primary">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
+                                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Rock Paper Scissors -->
+                <div class="project-card">
+                    <div class="project-header bg-gradient-to-br from-pink-500/20 to-navy-700 flex items-center justify-center">
+                        <span class="text-5xl">✊</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Rock Paper Scissors</h3>
+                        <p class="project-desc">Interactive browser game with real-time results, animated UI, and score tracking. Demonstrates event-driven JavaScript programming and clean DOM manipulation.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://waqasrajput123.github.io/Rock_Paper_Scissor_Game/" target="_blank" rel="noopener noreferrer" class="project-btn-primary">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
+                                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="btn-outline font-display font-semibold text-sm tracking-wide uppercase">
+                    <i data-lucide="github" class="w-4 h-4 mr-2 inline"></i>
+                    View All on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SERVICES SECTION ── -->
+    <section id="services" class="py-24 px-6 bg-navy-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-header">
+                <span class="eyebrow">What I Offer</span>
+                <h2 class="section-title">Services</h2>
+            </div>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="service-card">
+                    <i data-lucide="layers" class="w-8 h-8 text-cyan-400 mb-4"></i>
+                    <h3 class="font-display font-semibold text-white text-xl mb-2">Full-Stack MERN Development</h3>
+                    <p class="text-slate text-sm leading-relaxed">End-to-end web apps — from designing MongoDB schemas and Express REST APIs to building interactive React frontends with clean state management.</p>
+                </div>
+                <div class="service-card">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-cyan-400 mb-4"></i>
+                    <h3 class="font-display font-semibold text-white text-xl mb-2">Auth & API Integration</h3>
+                    <p class="text-slate text-sm leading-relaxed">Secure JWT authentication, cookie-based sessions, protected routes, bcrypt hashing, and third-party API integration.</p>
+                </div>
+                <div class="service-card">
+                    <i data-lucide="monitor" class="w-8 h-8 text-gold mb-4"></i>
+                    <h3 class="font-display font-semibold text-white text-xl mb-2">Frontend Development</h3>
+                    <p class="text-slate text-sm leading-relaxed">Responsive, pixel-perfect UIs with React, Tailwind CSS, and modern JavaScript — optimized for performance and accessibility.</p>
+                </div>
+                <div class="service-card">
+                    <i data-lucide="palette" class="w-8 h-8 text-gold mb-4"></i>
+                    <h3 class="font-display font-semibold text-white text-xl mb-2">Graphic & UI/UX Design</h3>
+                    <p class="text-slate text-sm leading-relaxed">Brand identities, logos, and high-fidelity mockups in Figma, Photoshop, and Illustrator that bridge aesthetic and function.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CONTACT SECTION ── -->
+    <section id="contact" class="py-24 px-6 bg-navy-800">
+        <div class="max-w-4xl mx-auto">
+            <div class="section-header">
+                <span class="eyebrow">Let's Work Together</span>
+                <h2 class="section-title">Get in Touch</h2>
+            </div>
+            <p class="text-slate text-center mt-3 max-w-lg mx-auto">I'm actively looking for internship opportunities and open to freelance projects. Drop me a message!</p>
+
+            <div class="mt-12 grid md:grid-cols-2 gap-10">
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <div class="contact-info-card">
+                        <i data-lucide="mail" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-slate text-xs uppercase tracking-wide">Email</p>
+                            <a href="mailto:wp8546582@gmail.com" class="text-white text-sm hover:text-cyan-400 transition-colors duration-300">wp8546582@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i data-lucide="linkedin" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-slate text-xs uppercase tracking-wide">LinkedIn</p>
+                            <a href="https://www.linkedin.com/in/waqasrajput786" target="_blank" rel="noopener noreferrer" class="text-white text-sm hover:text-cyan-400 transition-colors duration-300">waqasrajput786</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i data-lucide="github" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-slate text-xs uppercase tracking-wide">GitHub</p>
+                            <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" class="text-white text-sm hover:text-cyan-400 transition-colors duration-300">WaqasRajput123</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-slate text-xs uppercase tracking-wide">Location</p>
+                            <p class="text-white text-sm">Punjab, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-navy-700 p-8 rounded-2xl border border-white/5">
+                    <div id="formSuccess" class="hidden mb-4 p-3 bg-green-500/10 border border-green-500/30 rounded-lg text-green-400 text-sm text-center">
+                        ✅ Message sent! I'll get back to you soon.
+                    </div>
+                    <div id="formError" class="hidden mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm text-center">
+                        ❌ Please fill in all required fields correctly.
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-slate text-xs uppercase tracking-wide mb-2">Name <span class="text-red-400">*</span></label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Your full name" autocomplete="name" required>
+                            <p id="nameError" class="field-error hidden">Name is required.</p>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-slate text-xs uppercase tracking-wide mb-2">Email <span class="text-red-400">*</span></label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" autocomplete="email" required>
+                            <p id="emailError" class="field-error hidden">A valid email is required.</p>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-slate text-xs uppercase tracking-wide mb-2">Subject <span class="text-red-400">*</span></label>
+                            <input type="text" id="subject" name="subject" class="form-input" placeholder="Internship / Project / Collaboration" required>
+                            <p id="subjectError" class="field-error hidden">Subject is required.</p>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-slate text-xs uppercase tracking-wide mb-2">Message <span class="text-red-400">*</span></label>
+                            <textarea id="message" name="message" rows="4" class="form-input resize-none" placeholder="Tell me about your project or opportunity..." required></textarea>
+                            <p id="messageError" class="field-error hidden">Message must be at least 10 characters.</p>
+                        </div>
+                        <button type="button" id="submitBtn" class="w-full btn-primary justify-center text-sm font-display font-semibold uppercase tracking-wide">
+                            Send Message
+                            <i data-lucide="send" class="w-4 h-4 ml-2 inline"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="py-8 px-6 bg-navy-900 border-t border-white/5">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <a href="#home" class="font-display font-bold text-lg text-white">
+                <span class="text-cyan-400">&lt;</span>Waqas<span class="text-cyan-400">/&gt;</span>
+            </a>
+            <p class="text-slate text-sm">&copy; <span id="current-year"></span> Waqas Hanif. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="https://github.com/WaqasRajput123" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon"><i data-lucide="github" class="w-4 h-4"></i></a>
+                <a href="https://www.linkedin.com/in/waqasrajput786" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                <a href="mailto:wp8546582@gmail.com" aria-label="Email" class="social-icon"><i data-lucide="mail" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollToTopBtn" aria-label="Scroll to top" class="fixed bottom-6 right-6 bg-cyan-400 hover:bg-cyan-500 text-navy-900 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-cyan-400/50 z-50 hidden">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // Re-run after full DOM parse to catch any icons missed on first pass
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    </script>
+</body>
+</html>
